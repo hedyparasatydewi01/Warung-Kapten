@@ -1,0 +1,350 @@
+<!htmlDOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warung Kapten - Makanan Enak 24 Jam! 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Poppins', sans-serif;
+line-height: 1.6;
+color: #333;
+background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+overflow-x: hidden;
+}
+header {
+background: rgba(0, 0, 0, 0.8);
+color: white;
+padding: 1rem 0;
+position: fixed;
+width: 100%;
+top: 0;
+z-index: 1000;
+transition: background 0.3s ease;
+}
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 2rem;
+}
+.logo {
+font-size: 2rem;
+font-weight: 700;
+color: #ff6b6b;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+.nav-links {
+display: flex;
+list-style: none;
+gap: 2rem;
+}
+.nav-links a {
+color: white;
+text-decoration: none;
+font-weight: 600;
+transition: color 0.3s ease;
+}
+.nav-links a:hover {
+color: #ff6b6b;
+}
+.hero {
+height: 100vh;
+background: url('https://source.unsplash.com/random/1920x1080/?street-food,indonesia') no-repeat center/cover;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: white;
+position: relative;
+}
+.hero::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.5);
+}
+.hero-content {
+z-index: 1;
+animation: fadeInUp 1s ease;
+}
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.hero h1 {
+font-size: 4rem;
+margin-bottom: 1rem;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+.hero p {
+font-size: 1.5rem;
+margin-bottom: 2rem;
+}
+.btn {
+background: #ff6b6b;
+color: white;
+padding: 1rem 2rem;
+text-decoration: none;
+border-radius: 50px;
+font-weight: 600;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+display: inline-block;
+}
+.btn:hover {
+transform: scale(1.05);
+box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+}
+section {
+padding: 5rem 2rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+h2 {
+text-align: center;
+font-size: 3rem;
+margin-bottom: 3rem;
+color: #ff6b6b;
+position: relative;
+}
+h2::after {
+content: '✨';
+display: block;
+font-size: 2rem;
+margin-top: 0.5rem;
+}
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+margin-bottom: 2rem;
+}
+.menu-category {
+background: white;
+border-radius: 20px;
+padding: 2rem;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+cursor: pointer;
+}
+.menu-category:hover {
+transform: translateY(-10px);
+box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.menu-category h3 {
+font-size: 1.8rem;
+color: #ff6b6b;
+margin-bottom: 1rem;
+}
+.menu-item {
+margin-bottom: 1rem;
+padding: 1rem;
+background: #f8f9fa;
+border-radius: 10px;
+display: flex;
+align-items: center;
+gap: 1rem;
+opacity: 0;
+transform: translateX(-20px);
+transition: all 0.3s ease;
+}
+.menu-category.active .menu-item {
+opacity: 1;
+transform: translateX(0);
+}
+.menu-item i {
+font-size: 2rem;
+color: #ff6b6b;
+}
+.locations {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+gap: 2rem;
+}
+.location-card {
+background: white;
+border-radius: 20px;
+padding: 2rem;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+text-align: center;
+transition: transform 0.3s ease;
+}
+.location-card:hover {
+transform: scale(1.02);
+}
+.location-card i {
+font-size: 3rem;
+color: #ff6b6b;
+margin-bottom: 1rem;
+}
+footer {
+background: rgba(0, 0, 0, 0.8);
+color: white;
+text-align: center;
+padding: 2rem;
+}
+@media (max-width: 768px) {
+.nav-links {
+display: none; /* Sederhana, bisa tambah hamburger nanti */
+}
+.hero h1 {
+font-size: 2.5rem;
+}
+.menu-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">Warung Kapten 🚀</div>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#lokasi">Lokasi</a></li>
+<li><a href="#kontak">Kontak</a></li>
+</ul>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<div class="hero-content">
+<h1>Selamat Datang di Warung Kapten! 🌮</h1>
+<p>Makanan Lezat, Vibes Gen Z, Siap 24 Jam! 🔥</p>
+<a href="#menu" class="btn">Cek Menu Sekarang</a>
+</div>
+</section>
+
+<section id="menu">
+<h2>Menu Kita yang Bikin Ketagihan 😋</h2>
+<div class="menu-grid">
+<div class="menu-category" onclick="toggleMenu(this)">
+<h3>Gorengan & Camilan</h3>
+<div class="menu-items">
+<div class="menu-item"><i class="fas fa-drumstick-bite"></i> Bakwan Sayur</div>
+<div class="menu-item"><i class="fas fa-drumstick-bite"></i> Bakwan Tempe</div>
+<div class="menu-item"><i class="fas fa-drumstick-bite"></i> Otak Otak</div>
+<div class="menu-item"><i class="fas fa-drumstick-bite"></i> Kentang Goreng</div>
+<div class="menu-item"><i class="fas fa-drumstick-bite"></i> Risoles</div>
+<div class="menu-item"><i class="fas fa-drumstick-bite"></i> Gabin Tape</div>
+</div>
+</div>
+
+<div class="menu-category" onclick="toggleMenu(this)">
+<h3>Mie Instan Kreatif</h3>
+<div class="menu-items">
+<div class="menu-item"><i class="fas fa-utensils"></i> Indomie Goreng</div>
+<div class="menu-item"><i class="fas fa-utensils"></i> Indomie Soto</div>
+<div class="menu-item"><i class="fas fa-utensils"></i> Indomie Ayam Bawang</div>
+<div class="menu-item"><i class="fas fa-utensils"></i> Indomie Kari</div>
+<div class="menu-item"><i class="fas fa-utensils"></i> Mie Sakura</div>
+</div>
+</div>
+
+<div class="menu-category" onclick="toggleMenu(this)">
+<h3>Roti Bakar & Burger</h3>
+<div class="menu-items">
+<div class="menu-item"><i class="fas fa-bread-slice"></i> Roti Bakar Stroberi</div>
+<div class="menu-item"><i class="fas fa-bread-slice"></i> Roti Bakar Kacang</div>
+<div class="menu-item"><i class="fas fa-bread-slice"></i> Roti Bakar Cokelat</div>
+<div class="menu-item"><i class="fas fa-bread-slice"></i> Roti Bakar Blueberry</div>
+<div class="menu-item"><i class="fas fa-hamburger"></i> Burger Sayuran</div>
+<div class="menu-item"><i class="fas fa-hamburger"></i> Burger Daging</div>
+<div class="menu-item"><i class="fas fa-hamburger"></i> Burger Telur</div>
+</div>
+</div>
+
+<div class="menu-category" onclick="toggleMenu(this)">
+<h3>Minuman Segar</h3>
+<div class="menu-items">
+<div class="menu-item"><i class="fas fa-coffee"></i> Masala Chai</div>
+<div class="menu-item"><i class="fas fa-glass-whiskey"></i> Jus Alpukat</div>
+<div class="menu-item"><i class="fas fa-glass-whiskey"></i> Jus Stroberi</div>
+<div class="menu-item"><i class="fas fa-glass-whiskey"></i> Jus Mangga</div>
+<div class="menu-item"><i class="fas fa-glass-whiskey"></i> Jus Melon</div>
+<div class="menu-item"><i class="fas fa-glass-whiskey"></i> Jus Lemon</div>
+<div class="menu-item"><i class="fas fa-mug-hot"></i> Kopi Kapten Gula Aren</div>
+<div class="menu-item"><i class="fas fa-mug-hot"></i> Kopi Americano</div>
+<div class="menu-item"><i class="fas fa-mug-hot"></i> Creamy Latte</div>
+</div>
+</div>
+</div>
+
+</section>
+
+<section id="lokasi">
+<h2>Lokasi Kita yang Strategis 🗺️</h2>
+<div class="locations">
+<div class="location-card">
+<i class="fas fa-plane"></i>
+<h3>Inkopul Bandara Soekarno-Hatta</h3>
+<p>Buka 24 Jam! Siap nemenin perjalananmu kapan aja. ✈️</p>
+</div>
+<div class="location-card">
+<i class="fas fa-store"></i>
+<h3>Kantin BSD TPI</h3>
+<p>Buka Jam 08:00 - 20:00. Hangout spot favorit di BSD! 🏪</p>
+</div>
+</div>
+</section>
+
+<section id="Kontak">
+<h2>Kontak Kami 💬</h2>
+<p style="text-align: center; font-size: 1.2rem;">Hubungi via WA: 081234567890 atau datang langsung! Kita tunggu kamu! ❤️</p>
+</section>
+
+<footer>
+<p>&copy; 2023 Warung Kapten. Vibes Gen Z, Makanan Legit! 🚀</p>
+</footer>
+
+<script>
+function toggleMenu(element) {
+const items = element.querySelector('.menu-items');
+const icon = element.querySelector('h3 i') || element; // Tambah icon jika perlu
+items.classList.toggle('active');
+// Animasi stagger untuk items
+const menuItems = items.querySelectorAll('.menu-item');
+menuItems.forEach((item, index) => {
+setTimeout(() => {
+item.style.opacity = '1';
+item.style.transform = 'translateX(0)';
+}, index * 100);
+});
+}
+
+// Smooth scroll untuk nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+document.querySelector(this.getAttribute('href')).scrollIntoView({
+behavior: 'smooth'
+});
+});
+});
+
+// Header scroll effect
+window.addEventListener('scroll', () => {
+const header = document.querySelector('header');
+if (window.scrollY > 100) {
+header.style.background = 'rgba(0, 0, 0, 0.95)';
+} else {
+header.style.background = 'rgba(0, 0, 0, 0.8)';
+}
+});
+</script>
+</body>
+</html>tc
